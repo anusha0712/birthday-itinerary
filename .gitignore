@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+.vercel
+next-env.d.ts
+public/maplibre
+tsconfig.tsbuildinfo
+*.log
+.DS_Store
+# original photo/GIF exports; the site uses the optimised copies in public/
+/IMG_*

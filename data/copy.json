@@ -1,0 +1,20 @@
+{
+  "signTitle": "Birthday Ride",
+  "signSub": "Anusha's weekend itinerary",
+  "posterKicker": "Now boarding",
+  "posterHead": "Anusha, one year older",
+  "noticeHead": "Weekend service",
+  "advisoryHead": "Service advisory",
+  "ctaPending": "Link goes live soon",
+  "footHead": "End of the line",
+  "footThanks": "Thanks for riding!",
+  "footBody": "This train is out of service. Service will not resume until next year.",
+  "credit": "Map data © OpenStreetMap contributors. Not affiliated with any actual transit authority.",
+  "hero": {
+    "src": "/hero/bubble-loop.webp",
+    "still": "/hero/bubble-loop-still.jpg",
+    "alt": "Anusha on a couch in a GO BEERS t-shirt, blowing a bubblegum bubble on a loop",
+    "position": "100.0% 69.7%",
+    "zoom": 1.15
+  }
+}

@@ -1,0 +1,887 @@
+/* THE BIRTHDAY LINE: enamel station signs, tiled walls, one colored line per night. */
+.root {
+  --black: #1a1a1a;
+  --cream: #ece4d2;
+  --cream-hi: #f4efe3;
+  --grout: #d3c8af;
+  --teal: #2c7a72;
+  --yellow: #fccc0a;
+  --orange: #ff6319;
+  --on-black-muted: #bdb5a2;
+  --on-black-faint: #a8a090;
+  --rail-stop: #77726a;
+  --photo-bg: #2b2a27;
+  --muted: #5b554b;
+  --rail: #3c3a36;
+  --gut: 16px;
+  /* one content column for the whole page: 608px, or the screen minus a 16px gutter */
+  --col: 608px;
+  --nav-h: 92px;
+
+  --map-paper: #e6ddc8;
+  --map-ink: var(--black);
+  --map-scrim: rgba(26, 26, 26, 0.84);
+  --map-scrim-ink: var(--cream);
+
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--f-sign), "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+:global(body):has(.root) { background: #1a1a1a; } /* body sits outside .root, so no token here */
+
+.root main { background: var(--cream); }
+/* every full-width band pads itself in to the same column edges */
+.wall,
+.day,
+.foot { padding-left: max(var(--gut), calc((100% - var(--col)) / 2)); padding-right: max(var(--gut), calc((100% - var(--col)) / 2)); }
+
+/* ---------- route bullets (round, because real ones are) ---------- */
+.bullet {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1;
+  font-stretch: 100%;
+}
+.bullet[data-size="sm"] { width: 32px; height: 32px; font-size: 19px; }
+.bullet[data-size="xs"] { width: 24px; height: 24px; font-size: 14px; }
+.routes { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.bullet[data-size="lg"] { width: 58px; height: 58px; font-size: 36px; }
+
+/* ---------- station sign ---------- */
+.sign {
+  background: var(--black);
+  color: var(--cream);
+  padding: calc(8px + env(safe-area-inset-top)) var(--gut) 18px;
+}
+.signInner {
+  max-width: var(--col);
+  margin: 0 auto;
+  border-top: 2px solid var(--cream);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.signTitle {
+  font-weight: 700;
+  font-size: clamp(38px, 11.4vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+.signSub {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.signBullets { display: flex; gap: 6px; }
+/* phones: bullets stay on the right as a 2x2 block (B E / E R), flush with the rule's right end */
+@media (max-width: 599px) {
+  .signInner { align-items: center; gap: 14px; }
+  .signTitle { font-size: clamp(34px, 10.4vw, 44px); line-height: 1; }
+  .signSub { font-size: 15px; margin-top: 6px; }
+  .signBullets { display: grid; grid-template-columns: repeat(2, 34px); gap: 5px; flex: none; }
+  .signBullets .bullet { width: 34px; height: 34px; font-size: 20px; }
+}
+
+/* ---------- sticky nav: the line itself ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--black);
+  color: var(--cream);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 3px solid var(--cream);
+}
+.navTop {
+  max-width: 640px;
+  margin: 0 auto;
+  height: 30px;
+  padding: 0 var(--gut);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--rail);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navLine { display: inline-flex; align-items: center; gap: 7px; }
+.navLineB {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 800;
+}
+.navNext { font-stretch: 87%; color: var(--on-black-muted); }
+.navNext b { color: var(--cream); font-weight: 700; margin-left: 3px; }
+
+.track {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 40px 0 38px;
+  height: 58px;
+}
+.trackRail { position: relative; height: 100%; }
+.seg {
+  position: absolute;
+  top: 16px;
+  height: 6px;
+  background: var(--rail);
+}
+.segFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+.car {
+  position: absolute;
+  top: 12px;
+  width: 20px;
+  height: 14px;
+  margin-left: -10px;
+  background: var(--cream);
+  border: 2px solid var(--black);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+.stop {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 58px;
+  margin-left: -36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+.stopDot {
+  margin-top: 9px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 3px solid var(--rail-stop);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+.stop[data-passed] .stopDot { background: var(--line); border-color: var(--cream); }
+.stop[data-on] .stopDot { border-width: 4px; }
+.stop:active .stopDot { background: var(--cream); }
+.stopLabel {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.stopLabel i { font-style: normal; font-weight: 500; color: var(--on-black-faint); letter-spacing: 0.02em; }
+.stop[data-on] .stopLabel i { color: var(--cream); }
+.terminus {
+  position: absolute;
+  height: 58px;
+  z-index: 3;
+  left: 100%;
+  top: 0;
+  width: 44px;
+  margin-left: -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.terminusBar {
+  margin-top: 8px;
+  width: 6px;
+  height: 22px;
+  background: var(--rail-stop);
+  transition: background-color 200ms ease-out;
+}
+.terminus[data-passed] .terminusBar { background: var(--cream); }
+
+/* ---------- hero: poster on a tiled wall ---------- */
+/* the tile runs the full width; the poster and notice sit in the page column */
+.wall {
+  padding-bottom: 0;
+  background-color: var(--cream);
+  /* anchor the tile to the bottom band so the last row is always whole */
+  background-position: center bottom;
+  /* running-bond subway tile with grout lines */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cpath d='M0 .5H64M0 16.5H64M.5 0V16M32.5 0V16M16.5 16V32M48.5 16V32' stroke='%23D3C8AF' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+}
+.mosaic {
+  height: 26px;
+  /* full-bleed out of the padded wall */
+  margin: 0 calc(50% - 50vw) 28px;
+  background-color: var(--teal);
+  /* a small key-pattern band, like the old IRT station mosaics */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M4 4h18v18H8V8h10v10h-6v-6h2' stroke='%23ECE4D2' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+  border-bottom: 3px solid var(--black);
+}
+/* the same band closes the wall at the bottom, so the tile never ends mid-row */
+.mosaic[data-end] {
+  margin: 40px calc(50% - 50vw) 0;
+  border-bottom: 0;
+  border-top: 3px solid var(--black);
+}
+.poster {
+  background: var(--black);
+  padding: 10px;
+}
+.posterPhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.7;
+  background: var(--photo-bg);
+}
+.posterBand {
+  background: var(--orange);
+  color: var(--black);
+  padding: 14px 14px 16px;
+}
+.posterKicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.posterHead {
+  margin-top: 4px;
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: clamp(36px, 10.6vw, 54px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.notice {
+  margin-top: 24px;
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+}
+.noticeHead {
+  background: var(--black);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 9px 12px 8px;
+}
+.noticeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--black);
+  text-decoration: none;
+}
+.noticeRow:active { background: var(--cream); }
+.noticeText { display: flex; flex-direction: column; line-height: 1.3; }
+.noticeText b { font-size: 18px; }
+.noticeText span { font-size: 15px; color: var(--muted); }
+
+/* ---------- days ---------- */
+.day {
+  scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top));
+  padding-top: 56px;
+  padding-bottom: 32px;
+}
+.daySign {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--black);
+  color: var(--cream);
+  padding: 14px 16px 16px;
+  border-top: 8px solid var(--black);
+  box-sizing: border-box;
+  position: relative;
+}
+.daySign::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 2px;
+  background: var(--cream);
+}
+.dayTitle {
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.daySub { font-size: 15px; font-weight: 500; margin-top: 3px; }
+
+.timeline {
+  position: relative;
+  padding: 36px 0 0 46px;
+}
+/* one rhythm for the whole timeline: 72px between stops */
+.event {
+  position: relative;
+  padding-bottom: 72px;
+}
+/* the line runs from each stop down to the next; the last stop ends it */
+.event::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 18px;
+  bottom: 0;
+  width: 10px;
+  background: var(--line);
+}
+.event[data-last] { padding-bottom: 0; }
+.eventDot {
+  position: absolute;
+  z-index: 1;
+  left: -46px;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 6px solid var(--black);
+}
+.eventTime {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 34px;
+  line-height: 1;
+  padding-top: 1px;
+}
+.eventTitle {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.body { margin-top: 10px; }
+
+.platform {
+  margin-top: 16px;
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+  padding: 14px 14px 16px;
+}
+.platformHead { font-size: 21px; font-weight: 800; font-stretch: 90%; line-height: 1.15; }
+.platformAddr { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.platformBody { margin-top: 12px; }
+.exits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.exits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--black);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+.exits a:active { background: var(--teal); }
+.exits a { min-width: 96px; justify-content: center; }
+
+/* ---------- crawl ---------- */
+/* map + bar toggle form one framed box, on the same edges as every other box */
+.figure {
+  position: relative;
+  z-index: 1;
+  border: 3px solid var(--black);
+  background: var(--map-paper);
+}
+.mapFrame { position: relative; }
+.crawl { margin-top: 20px; }
+.north {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  color: var(--black);
+  pointer-events: none;
+}
+.map { aspect-ratio: 4 / 5; max-height: 76vh; }
+.mapWait { font-weight: 700; font-size: 15px; color: var(--muted); }
+
+.marker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cream-hi);
+  color: var(--black);
+  border: 3px solid var(--black);
+  font-family: var(--f-sign), sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+}
+/* 44px hit area around a 30px dot */
+.marker::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.markerOn { background: var(--line); color: var(--line-ink); transform: scale(1.18); }
+
+/* subway stations on the map: bullets in a row, name underneath */
+.mStation { position: relative; display: flex; flex-direction: column; align-items: center; }
+.mStationRow {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--cream-hi);
+  border: 2px solid var(--black);
+}
+.mBullet {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-family: var(--f-sign), sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+}
+.mStationName {
+  position: absolute;
+  top: 100%;
+  margin-top: 2px;
+  white-space: nowrap;
+  font-family: var(--f-sign), sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--black);
+  -webkit-text-stroke: 3px var(--map-paper);
+  paint-order: stroke fill;
+}
+
+.map :global(.crawlmap__card) { left: 0; right: 0; bottom: 0; }
+.card {
+  background: var(--cream-hi);
+  border-top: 3px solid var(--black);
+}
+.cardBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--black);
+  color: var(--cream);
+  padding-left: 10px;
+}
+.cardBullet {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--line-ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+.cardName { flex: 1; font-weight: 700; font-size: 18px; line-height: 1.15; padding: 8px 0; }
+.cardClose { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.cardBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--gut) 12px;
+}
+.cardLink {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--black);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+.cardLink:active { background: var(--teal); }
+.cardCross { font-size: 16px; }
+
+.stations { padding-top: 8px; }
+.stations > li { position: relative; }
+/* the event's line already runs down beside the list; on the day's last event, stop it dead at the last bar */
+.event[data-last] .stations > li:last-child::after {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 50%;
+  bottom: 0;
+  width: 10px;
+  background: var(--cream);
+}
+.stationRow {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--grout);
+}
+.stationBody { display: flex; flex-direction: column; min-width: 0; }
+.stationNum {
+  position: absolute;
+  z-index: 1;
+  left: -43px;
+  top: 50%;
+  margin-top: -15px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--black);
+  background: var(--cream-hi);
+  font-weight: 800;
+  font-size: 14px;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+.stationRow[data-on] .stationNum { background: var(--line); color: var(--line-ink); }
+.stationWalk {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.stationName { font-size: 17px; }
+.stationCross { font-size: 14px; }
+
+.listToggle {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border-top: 3px solid var(--black);
+  background: var(--black);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 17px;
+  text-align: left;
+  touch-action: manipulation;
+}
+.listToggle:active { background: var(--rail); }
+.stations[hidden] { display: none; }
+.stationName { font-weight: 700; font-size: 18px; line-height: 1.2; }
+.stationCross { font-size: 14px; color: var(--muted); line-height: 1.3; }
+
+/* ---------- footer ---------- */
+/* a thin footer under the last stop */
+.foot { margin-top: 24px; background: var(--black); }
+/* the last stop: same black sign as the days, carrying the old footer's look */
+.endSign {
+  position: relative;
+  padding: 14px 16px 20px;
+  border-top: 8px solid var(--black);
+  background: var(--black);
+  color: var(--cream);
+}
+.endSign::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 2px;
+  background: var(--cream);
+}
+.footHead { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -0.015em; }
+.credit {
+  background: var(--black);
+  color: var(--on-black-faint);
+  font-size: 12px;
+  padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stopDot, .terminusBar, .marker, .car, .stationNum { transition: none; }
+}
+
+
+
+/* ---------- service notes: the paper advisory taped up on the platform ---------- */
+.advisory {
+  margin-top: 20px;
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+}
+.advisoryRow {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 12px 12px 13px;
+  border-bottom: 1px solid var(--grout);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.advisoryRow:last-child { border-bottom: 0; }
+.advisoryRow b { font-weight: 800; }
+.advisoryNum {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: -1px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 800;
+  font-size: 14px;
+  transform: rotate(45deg) scale(0.82);
+}
+.advisoryNum > * { transform: rotate(-45deg); }
+
+/* ---------- dinner: getting there from each neighborhood ---------- */
+.getThere {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--black);
+}
+.getThere[data-plain] { margin-top: 14px; border-top: 0; padding-top: 0; }
+.getThereRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--grout);
+}
+.getThereRow:last-child { border-bottom: 0; padding-bottom: 0; }
+.getThereFrom { font-weight: 700; font-size: 16px; }
+/* bullets in one column, the stations in the next, so long names wrap beside the bullets */
+.getThereRide { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; font-size: 16px; line-height: 1.3; }
+
+
+.stations > li:last-child .stationRow { border-bottom: 0; }
+
+/* ---------- important stops: drawn as express diamonds, like the MTA's express marker ---------- */
+.markerKey,
+.stationRow[data-key] .stationNum {
+  border: 0;
+  background: transparent;
+  isolation: isolate;
+}
+.markerKey::before,
+.stationRow[data-key] .stationNum::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  background: var(--yellow);
+  border: 3px solid var(--black);
+  transform: rotate(45deg);
+  transition: background-color 160ms ease-out;
+}
+.markerKey.markerOn,
+.stationRow[data-key][data-on] .stationNum { background: transparent; color: var(--black); }
+.markerKey.markerOn::before,
+.stationRow[data-key][data-on] .stationNum::before { background: var(--cream-hi); }
+.stationRow[data-key] .stationName { font-weight: 800; }
+
+.keyChip {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 8px;
+  background: var(--cream-hi);
+  border: 2px solid var(--black);
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.keyDiamond {
+  width: 12px;
+  height: 12px;
+  background: var(--yellow);
+  border: 2px solid var(--black);
+  transform: rotate(45deg);
+}
+
+.stationRide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.groupHead {
+  padding: 22px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--grout);
+}
+
+/* the one loud button on the page: express-yellow */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  min-width: 160px;
+  margin-top: 16px;
+  padding: 0 22px;
+  background: var(--yellow);
+  color: var(--black);
+  border: 3px solid var(--black);
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.cta:active { background: var(--black); color: var(--yellow); }
+.ctaRow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; }
+.ctaRow .cta { margin-top: 0; }
+.ctaNote { font-size: 14px; font-style: italic; color: var(--muted); }
+
+/* ---------- planned work: the service-suspended poster ---------- */
+.planned {
+  margin-top: 16px;
+  border: 3px solid var(--black);
+  background: var(--cream-hi);
+}
+.plannedHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 8px;
+  background: var(--yellow);
+  border-bottom: 3px solid var(--black);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+/* the work-zone sign: a black square with a cream bar across it */
+.plannedSign {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: var(--black);
+}
+.plannedSign::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 7px;
+  height: 4px;
+  background: var(--yellow);
+}
+.plannedBody { padding: 12px 14px 14px; font-size: 17px; line-height: 1.45; }
+/* the line goes dashed while service is suspended */
+.event[data-kind="pause"]::before {
+  background: transparent;
+  width: 0;
+  left: -33px;
+  border-left: 10px dashed var(--line);
+}
+
+/* ---------- photo slot ---------- */
+.snap {
+  margin-top: 16px;
+  border: 3px solid var(--black);
+  background: var(--black);
+}
+.snapImg { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cream-hi); }
+/* caption on the frame's black band, set small and italic like a footnote */
+.snapCap {
+  padding: 8px 12px 9px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--cream);
+}
+.snapEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* the nav gets crowded with four days: dates only where there's room */
+@media (max-width: 599px) {
+  .stopLabel i { display: none; }
+}
+
+/* every service advisory gets the same black header bar */
+.advisoryHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 8px;
+  background: var(--black);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.advisoryHead .advisoryNum { margin-top: 0; }
+
+/* ---------- end of the line ---------- */
+.footBody { margin-top: 10px; font-size: 17px; line-height: 1.45; color: var(--cream); }
+/* B E / E R in a 2x2 block, the same footprint as a day's big bullet */
+.endHead { display: flex; align-items: center; gap: 14px; }
+.endBullets {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 27px);
+  gap: 4px;
+}
+.endBullets .bullet { width: 27px; height: 27px; font-size: 16px; }
+.endSign .footHead { font-size: 34px; }
+.endSign .footBody { margin-top: 16px; }
+

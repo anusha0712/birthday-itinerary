@@ -1,0 +1,518 @@
+{
+  "person": {
+    "name": "Anusha",
+    "weekendOf": "Dec 4 to 5, 2026"
+  },
+  "days": [
+    {
+      "id": "fri",
+      "short": "Fri",
+      "long": "Friday",
+      "date": "Dec 4",
+      "summary": "Lasagna, then drinks in Tribeca",
+      "hood": "Dinner and Drinks",
+      "events": [
+        {
+          "id": "fri-dinner",
+          "time": "8:30 PM",
+          "title": "Dinner",
+          "kind": "dinner",
+          "venue": {
+            "id": "lanterna",
+            "name": "La Lanterna di Vittorio",
+            "address": "129 MacDougal St"
+          },
+          "blurb": "It's the lasagna flight place I've been talking about forever.",
+          "menu": "https://lalanterna.nyc/food-menu",
+          "getThere": [
+            {
+              "from": "14th St",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "14 St",
+              "alight": "W 4 St",
+              "or": {
+                "lines": [
+                  "1"
+                ],
+                "board": "14 St",
+                "alight": "Christopher St"
+              }
+            },
+            {
+              "from": "Fort Greene",
+              "lines": [
+                "C"
+              ],
+              "board": "Lafayette Av",
+              "alight": "W 4 St"
+            },
+            {
+              "from": "Tribeca",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "Canal St",
+              "alight": "W 4 St",
+              "or": {
+                "lines": [
+                  "1"
+                ],
+                "board": "Franklin St",
+                "alight": "Christopher St"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fri-crawl",
+          "time": "10:00 PM",
+          "title": "Welcome to the neighborhood",
+          "kind": "crawl",
+          "pickAndChoose": true,
+          "blurb": "",
+          "getThere": [
+            {
+              "from": "dinner",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "W 4 St",
+              "alight": "Canal St"
+            }
+          ],
+          "notes": [
+            {
+              "lead": "Home by a respectable time",
+              "body": ""
+            },
+            {
+              "lead": "Extra options",
+              "body": "We don't need to hit all but good to have a plan and down to share drinks so we can try more places"
+            },
+            {
+              "lead": "Go with the flow",
+              "body": "And I'm telling you when the flow starts. Nothing's booked after dinner - if a place is packed we'll try another one."
+            }
+          ],
+          "stations": [
+            {
+              "name": "Canal St",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "at": [
+                -74.005229,
+                40.720824
+              ]
+            },
+            {
+              "name": "Franklin St",
+              "lines": [
+                "1"
+              ],
+              "at": [
+                -74.006886,
+                40.719318
+              ]
+            }
+          ],
+          "stops": [
+            {
+              "id": "prevz",
+              "name": "Prevz",
+              "address": "277 Church St",
+              "cross": "Church at White, under Faux"
+            },
+            {
+              "id": "brandy",
+              "name": "Brandy Library",
+              "address": "25 N Moore St",
+              "cross": "N Moore at Varick"
+            },
+            {
+              "id": "smithmills",
+              "name": "Smith & Mills",
+              "address": "71 N Moore St",
+              "cross": "N Moore at Greenwich"
+            },
+            {
+              "id": "gst",
+              "name": "Greenwich Street Tavern",
+              "address": "399 Greenwich St",
+              "cross": "Greenwich at Beach"
+            },
+            {
+              "id": "terroir",
+              "name": "Terroir",
+              "address": "24 Harrison St",
+              "cross": "Harrison at Greenwich"
+            },
+            {
+              "id": "zona",
+              "name": "Zona",
+              "address": "353 Greenwich St",
+              "cross": "Greenwich at Harrison"
+            },
+            {
+              "id": "tinys",
+              "name": "Tiny's & the Bar Upstairs",
+              "address": "135 W Broadway",
+              "cross": "W Broadway at Thomas"
+            },
+            {
+              "id": "galerie",
+              "name": "Galerie Bar",
+              "address": "85 W Broadway",
+              "cross": "W Broadway at Chambers"
+            },
+            {
+              "id": "warrenpeace",
+              "name": "WarrenPeace",
+              "address": "77 Warren St",
+              "cross": "Warren at Greenwich"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sat",
+      "short": "Sat",
+      "long": "Saturday",
+      "date": "Dec 5",
+      "summary": "Brunch, then beers all over downtown",
+      "hood": "Brunch and Beers",
+      "events": [
+        {
+          "id": "sat-brunch",
+          "time": "1:00 PM",
+          "title": "Brunch",
+          "kind": "dinner",
+          "venue": {
+            "id": "standardgrill",
+            "name": "The Standard Grill",
+            "address": "848 Washington St"
+          },
+          "blurb": "",
+          "menu": "https://static1.squarespace.com/static/659c2f8440583b22db96bc2e/t/6ae50843ceb80e30aad42808/1793394755421/10.21.26+BRUNCH.pdf",
+          "getThere": [
+            {
+              "from": "14th St",
+              "lines": [],
+              "board": "Walk, about 10 minutes",
+              "alight": ""
+            },
+            {
+              "from": "Fort Greene",
+              "lines": [
+                "C"
+              ],
+              "board": "Lafayette Av",
+              "alight": "14 St"
+            },
+            {
+              "from": "Tribeca",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "Canal St",
+              "alight": "14 St",
+              "or": {
+                "lines": [
+                  "1"
+                ],
+                "board": "Franklin St",
+                "alight": "14 St"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sat-crawl",
+          "time": "2:30 PM",
+          "title": "Beer crawl",
+          "kind": "crawl",
+          "pickAndChoose": true,
+          "blurb": "We're playing pub golf. TLDR: Every bar is a hole and fewer sips is a better score, so get competitive :) ",
+          "cta": {
+            "label": "Tee off"
+          },
+          "stops": [
+            {
+              "key": true,
+              "id": "biergarten",
+              "name": "The Standard Biergarten",
+              "address": "848 Washington St",
+              "cross": "Downstairs from brunch"
+            },
+            {
+              "key": true,
+              "id": "oldmates",
+              "name": "Old Mates",
+              "address": "170 John St",
+              "cross": "John at Front",
+              "ride": [
+                {
+                  "lines": [
+                    "A",
+                    "C"
+                  ],
+                  "from": "14 St",
+                  "to": "Fulton St"
+                }
+              ]
+            },
+            {
+              "key": true,
+              "id": "bleeckerbar",
+              "name": "Bleecker Street Bar",
+              "address": "56 Bleecker St",
+              "cross": "Bleecker at Crosby",
+              "ride": [
+                {
+                  "lines": [
+                    "4",
+                    "5"
+                  ],
+                  "from": "Fulton St",
+                  "to": "Brooklyn Bridge"
+                },
+                {
+                  "lines": [
+                    "6"
+                  ],
+                  "from": "Brooklyn Bridge",
+                  "to": "Bleecker St"
+                }
+              ]
+            },
+            {
+              "key": true,
+              "id": "mcsorleys",
+              "name": "McSorley's Old Ale House",
+              "address": "15 E 7th St",
+              "cross": "E 7th at 3rd Ave"
+            },
+            {
+              "key": true,
+              "id": "grafton",
+              "name": "The Grafton",
+              "address": "126 1st Ave",
+              "cross": "1st Ave at 7th"
+            },
+            {
+              "id": "houstonhall",
+              "name": "Houston Hall",
+              "address": "222 W Houston St",
+              "cross": "W Houston at Varick"
+            },
+            {
+              "id": "brokenshaker",
+              "name": "Broken Shaker",
+              "address": "23 Lexington Ave",
+              "cross": "Lexington at 23rd, on the roof"
+            },
+            {
+              "id": "abcbeer",
+              "name": "Alphabet City Beer Co.",
+              "address": "96 Avenue C",
+              "cross": "Ave C at 6th"
+            },
+            {
+              "id": "loreley",
+              "name": "Loreley Beer Garden",
+              "address": "7 Rivington St",
+              "cross": "Rivington at Bowery"
+            },
+            {
+              "id": "stonest",
+              "name": "Stone Street Tavern",
+              "address": "52 Stone St",
+              "cross": "Stone St at Hanover Sq"
+            }
+          ]
+        },
+        {
+          "id": "sat-night",
+          "time": "6:00 PM",
+          "title": "Wherever the night takes us",
+          "kind": "open",
+          "blurb": "Bolly/Afro event? SOBs? Dancing? Who knows?",
+          "notes": [
+            {
+              "lead": "NOT a late night",
+              "body": "2 AM max. We have an early morning date to keep."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "short": "Sun",
+      "long": "Sunday",
+      "date": "Dec 6",
+      "summary": "Football, a long nap, then hotpot",
+      "hood": "Football and Hotpot",
+      "events": [
+        {
+          "id": "sun-match",
+          "time": "10:15 AM",
+          "title": "Real Madrid vs Athletic Club",
+          "kind": "dinner",
+          "venue": {
+            "id": "playwright",
+            "name": "The Playwright Irish Pub",
+            "address": "27 W 35th St"
+          },
+          "photo": {
+            "src": "/photos/jude.jpg",
+            "alt": "Jude Bellingham in the Real Madrid away kit, pointing",
+            "caption": "\"All I want for my birthday is a job as a football photographer\" - Anusha Subramanian, 27"
+          },
+          "blurb": "Come THIRSTYYYYY (in more ways than one) *drool*",
+          "getThere": [
+            {
+              "from": "14th St",
+              "lines": [
+                "F",
+                "M"
+              ],
+              "board": "14 St",
+              "alight": "34 St–Herald Sq"
+            },
+            {
+              "from": "Fort Greene",
+              "lines": [
+                "N",
+                "Q"
+              ],
+              "board": "Atlantic Av",
+              "alight": "34 St–Herald Sq"
+            },
+            {
+              "from": "Tribeca",
+              "lines": [
+                "1"
+              ],
+              "board": "Franklin St",
+              "alight": "34 St–Penn Station"
+            }
+          ],
+          "notes": [
+            {
+              "lead": "From here on, it's all optional",
+              "body": "Come to whatever you're up for."
+            }
+          ]
+        },
+        {
+          "id": "sun-pause",
+          "time": "12:15 PM",
+          "title": "Service suspended",
+          "kind": "pause",
+          "blurb": "",
+          "notice": {
+            "head": "Planned work",
+            "body": "Due to a birthday in progress, there is no scheduled service until 8 PM."
+          }
+        },
+        {
+          "id": "sun-hotpot",
+          "time": "8:00 PM",
+          "title": "Hotpot",
+          "kind": "dinner",
+          "venue": {
+            "id": "home",
+            "name": "Home",
+            "address": "80 N Moore St"
+          },
+          "blurb": "Haidilao? We have hotpot at home. Let me cook! Time is flexible.",
+          "getThere": [
+            {
+              "from": "14th St",
+              "lines": [
+                "1"
+              ],
+              "board": "14 St",
+              "alight": "Franklin St"
+            },
+            {
+              "from": "Fort Greene",
+              "lines": [
+                "C"
+              ],
+              "board": "Lafayette Av",
+              "alight": "Canal St"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mon",
+      "short": "Mon",
+      "long": "Monday",
+      "date": "Dec 7",
+      "summary": "One last dinner",
+      "hood": "Dinner",
+      "events": [
+        {
+          "id": "mon-dinner",
+          "time": "8:30 PM",
+          "title": "Dinner",
+          "kind": "dinner",
+          "venue": {
+            "id": "cisiamo",
+            "name": "Ci Siamo",
+            "address": "440 W 33rd St"
+          },
+          "blurb": "Call me Anusha SubramONION, because I will be one with that torta.",
+          "menu": "https://www.cisiamo.com/nyc-menu",
+          "getThere": [
+            {
+              "from": "14th St",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "14 St",
+              "alight": "34 St–Penn Station"
+            },
+            {
+              "from": "Fort Greene",
+              "lines": [
+                "C"
+              ],
+              "board": "Lafayette Av",
+              "alight": "34 St–Penn Station"
+            },
+            {
+              "from": "Tribeca",
+              "lines": [
+                "A",
+                "C",
+                "E"
+              ],
+              "board": "Canal St",
+              "alight": "34 St–Penn Station"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

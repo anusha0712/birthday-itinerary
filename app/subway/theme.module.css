@@ -1,0 +1,554 @@
+/* THE BIRTHDAY LINE: enamel station signs, tiled walls, one colored line per night. */
+.root {
+  --black: #1a1a1a;
+  --cream: #ece4d2;
+  --cream-hi: #f4efe3;
+  --grout: #d3c8af;
+  --teal: #2c7a72;
+  --muted: #5b554b;
+  --rail: #3c3a36;
+  --gut: 16px;
+  --nav-h: 92px;
+
+  --map-paper: #e6ddc8;
+  --map-ink: var(--black);
+  --map-scrim: rgba(26, 26, 26, 0.84);
+  --map-scrim-ink: var(--cream);
+
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--f-sign), "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+:global(body):has(.root) { background: #1a1a1a; }
+
+.root main { background: var(--cream); }
+.wall,
+.day,
+.foot { max-width: 640px; margin: 0 auto; }
+
+/* ---------- route bullets (round, because real ones are) ---------- */
+.bullet {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1;
+  font-stretch: 100%;
+}
+.bullet[data-size="sm"] { width: 32px; height: 32px; font-size: 19px; }
+.bullet[data-size="lg"] { width: 58px; height: 58px; font-size: 36px; }
+
+/* ---------- station sign ---------- */
+.sign {
+  background: var(--black);
+  color: var(--cream);
+  padding: calc(8px + env(safe-area-inset-top)) var(--gut) 18px;
+}
+.signInner {
+  max-width: 640px;
+  margin: 0 auto;
+  border-top: 2px solid var(--cream);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.signTitle {
+  font-weight: 700;
+  font-size: clamp(38px, 11.4vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+.signSub {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.signBullets { display: flex; gap: 6px; }
+
+/* ---------- sticky nav: the line itself ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--black);
+  color: var(--cream);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 3px solid var(--cream);
+}
+.navTop {
+  max-width: 640px;
+  margin: 0 auto;
+  height: 30px;
+  padding: 0 var(--gut);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--rail);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navLine { display: inline-flex; align-items: center; gap: 7px; }
+.navLineB {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 800;
+}
+.navNext { font-stretch: 87%; color: #bdb5a2; }
+.navNext b { color: var(--cream); font-weight: 700; margin-left: 3px; }
+
+.track {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 40px 0 38px;
+  height: 58px;
+}
+.trackRail { position: relative; height: 100%; }
+.seg {
+  position: absolute;
+  top: 16px;
+  height: 6px;
+  background: var(--rail);
+}
+.segFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+.car {
+  position: absolute;
+  top: 12px;
+  width: 20px;
+  height: 14px;
+  margin-left: -10px;
+  background: var(--cream);
+  border: 2px solid var(--black);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+.stop {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 58px;
+  margin-left: -36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+.stopDot {
+  margin-top: 9px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 3px solid #77726a;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+.stop[data-passed] .stopDot { background: var(--line); border-color: var(--cream); }
+.stop[data-on] .stopDot { border-width: 4px; }
+.stop:active .stopDot { background: var(--cream); }
+.stopLabel {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.stopLabel i { font-style: normal; font-weight: 500; color: #a8a090; letter-spacing: 0.02em; }
+.stop[data-on] .stopLabel i { color: var(--cream); }
+.terminus {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 44px;
+  margin-left: -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.terminusBar {
+  margin-top: 8px;
+  width: 6px;
+  height: 22px;
+  background: #77726a;
+  transition: background-color 200ms ease-out;
+}
+.terminus[data-passed] .terminusBar { background: var(--cream); }
+
+/* ---------- hero: poster on a tiled wall ---------- */
+.wall {
+  padding: 0 var(--gut) 30px;
+  background-color: var(--cream);
+  /* running-bond subway tile with grout lines */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cpath d='M0 .5H64M0 16.5H64M.5 0V16M32.5 0V16M16.5 16V32M48.5 16V32' stroke='%23D3C8AF' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+}
+.mosaic {
+  height: 26px;
+  margin: 0 calc(var(--gut) * -1) 22px;
+  background-color: var(--teal);
+  /* a small key-pattern band, like the old IRT station mosaics */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M4 4h18v18H8V8h10v10h-6v-6h2' stroke='%23ECE4D2' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");
+  border-bottom: 3px solid var(--black);
+}
+.poster {
+  background: var(--black);
+  padding: 10px;
+}
+.posterPhoto {
+  position: relative;
+  aspect-ratio: 4 / 4.7;
+  background: #2b2a27;
+}
+.posterBand {
+  background: #ff6319;
+  color: var(--black);
+  padding: 14px 14px 16px;
+}
+.posterKicker {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.posterHead {
+  margin-top: 4px;
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: clamp(36px, 10.6vw, 54px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.posterSub {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.notice {
+  margin-top: 24px;
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+}
+.noticeHead {
+  background: var(--black);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 9px 12px 8px;
+}
+.noticeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--black);
+  text-decoration: none;
+}
+.noticeRow:active { background: var(--cream); }
+.noticeText { display: flex; flex-direction: column; line-height: 1.3; }
+.noticeText b { font-size: 18px; }
+.noticeText span { font-size: 15px; color: var(--muted); }
+.announce {
+  padding: 14px 12px 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* ---------- days ---------- */
+.day {
+  scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top));
+  padding: 34px var(--gut) 6px;
+}
+.daySign {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--black);
+  color: var(--cream);
+  margin: 0 calc(var(--gut) * -1);
+  padding: 14px var(--gut) 16px;
+  border-top: 8px solid var(--black);
+  box-sizing: border-box;
+  position: relative;
+}
+.daySign::before {
+  content: "";
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  top: 0;
+  height: 2px;
+  background: var(--cream);
+}
+.dayTitle {
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.daySub { font-size: 15px; font-weight: 500; margin-top: 3px; }
+.daySummary {
+  font-size: 22px;
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.2;
+  padding: 18px 0 22px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 46px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  bottom: 0;
+  width: 10px;
+  background: var(--line);
+}
+.event {
+  position: relative;
+  padding-bottom: 34px;
+}
+.event[data-last] { padding-bottom: 22px; }
+.eventDot {
+  position: absolute;
+  left: -46px;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 6px solid var(--black);
+}
+.eventTime {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 34px;
+  line-height: 1;
+  padding-top: 1px;
+}
+.eventTitle {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.service {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.35;
+}
+.body { margin-top: 10px; }
+
+.platform {
+  margin-top: 16px;
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+  padding: 12px 14px 14px;
+}
+.platformHead { font-size: 21px; font-weight: 800; font-stretch: 90%; line-height: 1.15; }
+.platformAddr { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.exits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.exits a,
+.cardLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--black);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+.exits a:active,
+.cardLinks a:active { background: var(--teal); }
+
+/* ---------- crawl ---------- */
+.crawl { margin-top: 18px; }
+.figure {
+  position: relative;
+  z-index: 1;
+  margin: 0 calc(var(--gut) * -1) 0 calc(-46px - var(--gut));
+}
+.mapFrame { border-top: 3px solid var(--black); }
+.map { aspect-ratio: 4 / 5; max-height: 76vh; }
+.mapWait { font-weight: 700; font-size: 15px; color: var(--muted); }
+.figcap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--black);
+  color: var(--cream);
+  padding: 9px var(--gut) 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.figcap span:last-child { color: #bdb5a2; }
+
+.marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--line);
+  color: var(--line-ink);
+  border: 3px solid var(--black);
+  font-family: var(--f-sign), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+.marker::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.markerOn { background: var(--black); color: var(--cream); border-color: var(--cream); }
+
+.card {
+  background: var(--cream-hi);
+  border: 3px solid var(--black);
+}
+.cardBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--black);
+  color: var(--cream);
+  padding-left: 10px;
+}
+.cardBullet {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--line-ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+.cardName { flex: 1; font-weight: 700; font-size: 18px; line-height: 1.15; padding: 8px 0; }
+.cardClose { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.cardBody { padding: 10px 12px 12px; }
+.cardMeta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 700; font-size: 14px; }
+.cardMeta span:last-child { color: var(--teal); }
+.cardCross { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.cardNote { font-size: 15px; margin-top: 6px; }
+.cardLinks { display: flex; gap: 8px; margin-top: 10px; }
+
+.stations { margin-top: 16px; }
+.walk {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.stationRow {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--grout);
+}
+.stationDot {
+  position: absolute;
+  left: -38px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 4px solid var(--black);
+  transition: background-color 160ms ease-out;
+}
+.stationRow[data-on] .stationDot,
+.stationRow:active .stationDot { background: var(--black); }
+.stationRow[data-end] .stationDot { width: 26px; height: 26px; margin-top: -13px; left: -41px; border-width: 6px; }
+.stationBody { display: flex; flex-direction: column; min-width: 0; }
+.stationName { font-weight: 700; font-size: 18px; line-height: 1.2; }
+.stationCross { font-size: 14px; color: var(--muted); line-height: 1.3; }
+.stationTime { font-weight: 800; font-stretch: 75%; font-size: 22px; }
+.tbd {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 4px;
+  border: 2px solid var(--black);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  vertical-align: 2px;
+}
+
+/* ---------- footer ---------- */
+.foot { margin-top: 30px; }
+.footSign {
+  background: var(--black);
+  color: var(--cream);
+  padding: 22px var(--gut) 22px;
+  border-top: 2px solid var(--cream);
+  outline: 8px solid var(--black);
+  font-size: 16px;
+}
+.footHead { font-weight: 700; font-size: 38px; line-height: 1; margin-bottom: 8px; }
+.credit {
+  background: var(--black);
+  color: #a8a090;
+  font-size: 12px;
+  padding: 0 var(--gut) calc(28px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 680px) {
+  .figure { margin-right: 0; }
+  .daySign { margin: 0; }
+  .mosaic { margin-left: 0; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stopDot, .terminusBar, .marker, .stationDot, .car { transition: none; }
+}

@@ -1,0 +1,63 @@
+/* Shared, theme-neutral map chrome. Themes color it via --map-* custom properties. */
+.crawlmap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--map-paper, #e9e3d4);
+  isolation: isolate;
+}
+.crawlmap__canvas {
+  position: absolute;
+  inset: 0;
+}
+.crawlmap__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.crawlmap__card {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  animation: crawlmap-card-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes crawlmap-card-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crawlmap__card { animation: none; }
+}
+
+/* Flatten MapLibre's stock chrome: no rounding, no shadow. */
+.crawlmap .maplibregl-ctrl-group,
+.crawlmap .maplibregl-ctrl-attrib,
+.crawlmap .maplibregl-ctrl-attrib-button,
+.crawlmap .maplibregl-ctrl button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.crawlmap .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--map-paper, #e9e3d4);
+  color: var(--map-ink, #222);
+  min-height: 24px;
+  font-size: 11px;
+  margin: 0 6px 6px 0;
+}
+.crawlmap .maplibregl-ctrl-attrib a { color: inherit; }
+.crawlmap .maplibregl-cooperative-gesture-screen {
+  background: var(--map-scrim, rgba(20, 18, 16, 0.72));
+  color: var(--map-scrim-ink, #f1ead8);
+  font: inherit;
+  font-size: 17px;
+  padding: 24px;
+  text-align: center;
+  backdrop-filter: none;
+}
+.crawlmap .maplibregl-marker { cursor: pointer; }
+.crawlmap button { touch-action: manipulation; }
