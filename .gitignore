@@ -9,3 +9,6 @@ tsconfig.tsbuildinfo
 .DS_Store
 # original photo/GIF exports; the site uses the optimised copies in public/
 /IMG_*
+
+# local design playbook
+DESIGN.md
