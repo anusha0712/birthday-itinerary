@@ -247,7 +247,8 @@
           "pickAndChoose": true,
           "blurb": "We're playing pub golf. TLDR: Every bar is a hole and fewer sips is a better score, so get competitive :) ",
           "cta": {
-            "label": "Tee off"
+            "label": "Tee off",
+            "href": "https://pubgolfcrawls.com/game/353ba4"
           },
           "stops": [
             {

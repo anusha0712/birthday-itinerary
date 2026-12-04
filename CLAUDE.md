@@ -5,7 +5,7 @@ A one-page, mobile-first itinerary for a birthday weekend in downtown NYC. Frien
 ## Status
 - **Subway is the pick.** The final site lives in `app/(site)/` and is served at `/`. That's the link friends get.
 - The four prototypes stay frozen at `/tabloid`, `/matchbook`, `/subway` and `/programme`, with the chooser at `/themes`. **Do not delete them**, because they become templates (see Open tasks). New work goes in `app/(site)/`, not `app/subway/`.
-- All four days are built: Fri, Sat, Sun and Mon. Still waiting on the pub golf link, a Sunday photo and the cake pickup details.
+- Live on Vercel (repo anusha0712/birthday-itinerary, auto-deploys from main). All four days are built: Fri, Sat, Sun and Mon. Still waiting on a Sunday photo and the cake pickup details.
 - Subway accuracy rule: bullets use real MTA trunk colors (`app/(site)/mta.ts`), and station names and lines must be real. F is orange, S is shuttle gray. Station coordinates come from MTA GTFS. When Saturday is built, give it a line that actually serves its neighborhood (the S shuttles never go downtown). Ask the user which line.
 
 ## Open tasks
